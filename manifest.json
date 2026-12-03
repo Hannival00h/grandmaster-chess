@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Bot Maçı Hamle Önerici",
+  "version": "1.0",
+  "description": "chess.com bot maçlarında Stockfish ile en iyi hamleyi gösterir.",
+  "permissions": ["offscreen"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.chess.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
